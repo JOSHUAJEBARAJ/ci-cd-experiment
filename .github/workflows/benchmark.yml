@@ -5,7 +5,10 @@
 
   jobs:
     benchmark:
-      runs-on: ubuntu-24.04
+      strategy:
+        matrix:
+          runner: [ubuntu-24.04, ubuntu-24.04-arm]
+      runs-on: ${{ matrix.runner }}
       steps:
         - uses: actions/checkout@v7
 
@@ -19,6 +22,6 @@
         - name: Save benchmark results
           uses: actions/upload-artifact@v7
           with:
-            name: benchmark-ubuntu
+            name: benchmark-${{ matrix.runner }}
             path: results.json
             if-no-files-found: error
