@@ -1,0 +1,24 @@
+  name: Benchmark
+
+  on:
+    workflow_dispatch:
+
+  jobs:
+    benchmark:
+      runs-on: ubuntu-24.04
+      steps:
+        - uses: actions/checkout@v7
+
+        - uses: actions/setup-python@v7
+          with:
+            python-version: '3.14'
+
+        - name: Run benchmark
+          run: python bench.py
+
+        - name: Save benchmark results
+          uses: actions/upload-artifact@v7
+          with:
+            name: benchmark-ubuntu
+            path: results.json
+            if-no-files-found: error
